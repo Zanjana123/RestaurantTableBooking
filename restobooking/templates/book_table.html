@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Book a Table</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Name</label>
+    <input type="text" name="name">
+
+    <label>Date</label>
+    <input type="date" name="date">
+
+    <label>Time</label>
+    <input type="time" name="time">
+
+    <label>Number of Guests</label>
+    <input type="number" name="guests">
+
+    <button type="submit">Book Now</button>
+
+</form>
+
+{% endblock %}

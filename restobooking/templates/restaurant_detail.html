@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="restaurant-detail">
+
+    <h1>{{ restaurant.name }}</h1>
+
+    <img src="{{ restaurant.image.url }}" style="width:400px">
+
+    <p>{{ restaurant.description }}</p>
+
+   
+    <br><br>
+
+    <a href="{% url 'reserve_table' restaurant.id %}" class="btn">Reserve Table</a>
+
+</div>
+
+{% endblock %}

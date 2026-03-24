@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="restaurants">
+
+<h2>Restaurants</h2>
+
+<div class="restaurant-container">
+
+{% for restaurant in restaurants %}
+
+<div class="restaurant-card">
+
+<img src="{{ restaurant.image.url }}" alt="{{ restaurant.name }}">
+
+<h3>{{ restaurant.name }}</h3>
+
+<p>{{ restaurant.description }}</p>
+
+
+
+<a href="{% url 'menu' restaurant.id %}" class="'btn">Menu</a>
+
+<a href="{% url 'reserve_table' restaurant.id %}" class="btn">Reserve Table</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+{% endblock %}

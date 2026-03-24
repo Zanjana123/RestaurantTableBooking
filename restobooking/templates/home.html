@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero" style="background-image:url('/media/menu/img4.jpeg');">
+
+<div class="hero-text">
+
+<h1>Book table at your fav!</h1>
+
+<p>Reserve tables at your favorite restaurants easily and quickly.</p>
+
+<a href="{%url 'restaurants' %}" class="btn">Explore Restaurants</a>
+
+</div>
+
+
+</section>
+
+
+<!-- POPULAR RESTAURANTS -->
+
+<section class="restaurants">
+<h2>Popular Restaurants</h2>
+
+<div class="restaurant-container">
+
+<div class="restaurant-card">
+<img src="{% static 'css/images/res1.jpeg' %}">
+<h3>Italian Delight</h3>
+<p>Authentic Italian dishes.</p>
+<a href="{%url 'restaurant_detail' 2 %}" class="btn">View</a>
+</div>
+
+<div class="restaurant-card">
+<img src="{% static 'css/images/res2.jpeg' %}">
+<h3>Spice Garden</h3>
+<p>Traditional Indian flavours.</p>
+<a href="{%url 'restaurant_detail' 3 %}" class="btn">View</a>
+</div>
+
+<div class="restaurant-card">
+<img src="{% static 'css/images/res3.jpeg' %}">
+<h3>Ocean Breeze</h3>
+<p>Fresh seafood specials.</p>
+<a href="{%url 'restaurant_detail' 4 %}" class="btn">View</a>
+</div>
+
+</div>
+</section>
+
+
+<!-- USER REVIEWS -->
+
+<section class="reviews">
+
+<h2>User Reviews</h2>
+
+<div class="review-container">
+
+<div class="review-card">
+<p>"Very easy table booking experience!"</p>
+<h4>- Sarah</h4>
+</div>
+
+<div class="review-card">
+<p>"Loved the restaurant options."</p>
+<h4>- Rahul</h4>
+</div>
+
+<div class="review-card">
+<p>"Fast and simple reservation system."</p>
+<h4>- Ananya</h4>
+</div>
+
+</div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-app">
+
+ <div class="about-container">
+    <h2>About Our App</h2>
+
+<p>
+Velora is a web application that allows users to easily discover restaurants 
+and reserve tables online. Instead of waiting in long queues, customers can 
+browse restaurants, view details, and book their preferred table within seconds.
+</p>
+
+<p>
+This platform helps both customers and restaurant owners by making the
+reservation process faster and more organized. Users can explore different
+restaurants, check available tables, and make bookings anytime.
+</p>
+</div>
+
+</section>
+
+{% endblock %}

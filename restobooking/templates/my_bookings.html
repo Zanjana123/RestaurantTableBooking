@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Bookings</h2>
+
+{% for booking in bookings %}
+<div>
+    <h3>{{ booking.restaurant.name }}</h3>
+    <p>{{ booking.date }} | {{ booking.time }}</p>
+</div>
+{% empty %}
+<p>No bookings yet</p>
+{% endfor %}
+
+</ul>
+
+{% endblock %}

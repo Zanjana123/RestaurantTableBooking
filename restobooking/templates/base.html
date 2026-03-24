@@ -1,0 +1,59 @@
+{%load static%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant table booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- Greeting above the buttons -->
+    {% if user.is_authenticated %}
+        <div class="navbar-greeting">
+            Hi, {{ user.username }}!
+        </div>
+    {% endif %}
+    
+<nav class="navbar">
+
+<h2 class="logo">Velora!</h2>
+
+
+ 
+
+<div class="navbar-links">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'restaurants' %}">Restaurants</a>
+    <a href="{% url 'contact' %}">Contact</a>
+
+    {% if user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+        <a href="{% url 'reserve_table' 2 %}">Reserve</a> 
+        <a href="{% url 'my_bookings' %}">My Bookings</a>
+    
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Sign Up</a>
+    {% endif %}
+</div>
+
+
+
+
+
+</nav>
+{% block content %}
+
+{% endblock %}
+
+<footer class="footer">
+    <p>© 2026 Restaurant Table Booking</p>
+</footer>
+
+</body>
+</html>
